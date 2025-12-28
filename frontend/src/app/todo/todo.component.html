@@ -1,0 +1,38 @@
+<div class="todo-container">
+  <ul>
+    <li *ngFor="let todo of todoItems" class="todo-item">
+      <span class="todo-id">#{{ todo.id }}</span>
+  <span class="todo-title">{{ todo.title }}</span>
+  <span class="todo-date" *ngIf="todo.createdAt">{{ todo.createdAt | date:'short' }}</span>
+  <div class="todo-desc" *ngIf="todo.description">{{ todo.description }}</div>
+  <div class="todo-cat" *ngIf="todo.category">Category: {{ todo.category }}</div>
+  <div class="todo-status" *ngIf="todo.status">Status: {{ todo.status }}</div>
+      <span class="todo-completed" *ngIf="todo.completed">(completed)</span>
+      <button class="btn-delete" (click)="deleteTodo(todo.id)" [disabled]="saving">Delete</button>
+    </li>
+  </ul>
+
+  <div class="todo-add">
+    <input [(ngModel)]="newTodoTitle" placeholder="Add new todo" />
+    <input [(ngModel)]="newTodoDescription" placeholder="Description (optional)" />
+    <select [(ngModel)]="newTodoCategory">
+      <option value="">(Select category)</option>
+      <option>Home</option>
+      <option>Work</option>
+      <option>Shopping</option>
+      <option>Other</option>
+    </select>
+    <select [(ngModel)]="newTodoStatus">
+      <option value="">(Select status)</option>
+      <option>Inprogress</option>
+      <option>Canceled</option>
+      <option>Completed</option>
+    </select>
+    <button (click)="addTodo()" [disabled]="saving">Add</button>
+  </div>
+
+  <div class="status">
+    <span *ngIf="saving">Saving…</span>
+    <span *ngIf="errorMessage" class="error">{{ errorMessage }}</span>
+  </div>
+</div>

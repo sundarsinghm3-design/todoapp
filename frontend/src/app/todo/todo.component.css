@@ -1,0 +1,13 @@
+:host { display:block; }
+input { margin-right: 8px; }
+
+.todo-container { max-width: 600px; }
+.todo-item { display:flex; align-items:center; gap:12px; padding:6px 0; }
+.todo-id { color:#666; font-size:0.9em; }
+.todo-title { flex:1; }
+.todo-completed { color:green; font-size:0.9em; }
+.btn-delete { background:#e74c3c; color:#fff; border:none; padding:6px 10px; cursor:pointer; }
+.btn-delete[disabled] { opacity:0.6; cursor:not-allowed; }
+.todo-add { margin-top:10px; }
+.status { margin-top:10px; color:#333; }
+.error { color: #b00020; }

@@ -1,0 +1,86 @@
+<ul class="todo-list">
+  <li>TODO List</li>
+  <li class="field-row">
+    <input type="text" placeholder="Add a new TODO item" [(ngModel)]="newTodo" (keyup.enter)="addTodo()" />
+  </li>
+  <li class="field-row">
+    <input type="text" placeholder="Description (optional)" [(ngModel)]="newTodoDescription" (keyup.enter)="addTodo()" />
+  </li>
+  <li class="field-row">
+    <label for="category-select" class="sr-only">Category</label>
+    <select id="category-select" [(ngModel)]="newTodoCategory">
+      <option value="">-- Category (optional) --</option>
+      <option value="Home">Home</option>
+      <option value="Work">Work</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Other">Other</option>
+    </select>
+  </li>
+  <li class="field-row">
+    <label for="status-select" class="sr-only">Status</label>
+    <select id="status-select" [(ngModel)]="newTodoStatus">
+      <option value="">-- Status (optional) --</option>
+      <option value="Inprogress">Inprogress</option>
+      <option value="Canceled">Canceled</option>
+      <option value="Completed">Completed</option>
+    </select>
+  </li>
+  <li class="button-row">
+    <button type="button" (click)="addTodo()" [disabled]="!newTodo || newTodo.trim() === ''">Save</button>
+  </li>
+  <li *ngIf="lastSaved" class="saved-row">
+    <strong>Saved:</strong>
+    <div class="saved-item">
+      <span class="saved-title">{{ lastSaved.Title || lastSaved.title || lastSaved.text }}</span>
+      <span *ngIf="lastSaved.Category || lastSaved.category">• {{ lastSaved.Category || lastSaved.category }}</span>
+      <span *ngIf="lastSaved.Status || lastSaved.status">• {{ lastSaved.Status || lastSaved.status }}</span>
+      <span *ngIf="lastSaved.CreatedAt || lastSaved.createdAt">• {{ (lastSaved.CreatedAt || lastSaved.createdAt) | date:'short' }}</span>
+    </div>
+  </li>
+
+  <hr *ngIf="todos && todos.length" />
+  <li *ngIf="!todos || todos.length === 0" class="no-items">No TODO items yet</li>
+  <li *ngFor="let todo of todos">
+    <div class="todo-item" [class.removing]="todo.removing">
+      <!-- View Mode -->
+      <div *ngIf="!todo.editing" class="todo-view">
+        <div class="todo-main" [class.new-item]="todo.justAdded">{{ todo.text }}</div>
+        <div class="todo-meta">
+          <span *ngIf="todo.description">{{ todo.description }}</span>
+          <span *ngIf="todo.category">• {{ todo.category }}</span>
+          <span *ngIf="todo.status">• {{ todo.status }}</span>
+          <span *ngIf="todo.createdAt">• {{ todo.createdAt | date:'short' }}</span>
+        </div>
+        <div class="todo-actions">
+          <button (click)="editTodo(todo)" class="edit-btn">Edit</button>
+          <button (click)="deleteTodo(todo)" class="delete-btn">Delete</button>
+        </div>
+      </div>
+      
+      <!-- Edit Mode -->
+      <div *ngIf="todo.editing" class="todo-edit">
+        <div class="edit-fields">
+          <input type="text" [(ngModel)]="todo.editText" placeholder="Todo title" class="edit-input" />
+          <input type="text" [(ngModel)]="todo.editDescription" placeholder="Description (optional)" class="edit-input" />
+          <select [(ngModel)]="todo.editCategory" class="edit-select">
+            <option value="">-- Category (optional) --</option>
+            <option value="Home">Home</option>
+            <option value="Work">Work</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+          </select>
+          <select [(ngModel)]="todo.editStatus" class="edit-select">
+            <option value="">-- Status (optional) --</option>
+            <option value="Inprogress">Inprogress</option>
+            <option value="Canceled">Canceled</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <div class="edit-actions">
+          <button (click)="saveTodoEdit(todo)" class="save-btn" [disabled]="!todo.editText || todo.editText.trim() === ''">Save</button>
+          <button (click)="cancelTodoEdit(todo)" class="cancel-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </li>
+</ul>

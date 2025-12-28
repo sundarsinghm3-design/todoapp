@@ -1,0 +1,177 @@
+/* basic styles for the app component */
+:host { display: block; padding: 8px; }
+
+ul { list-style: none; padding: 0; margin: 0; }
+li { margin-bottom: 12px; }
+/* center the saved todo items */
+.todo-list { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.todo-list li { width: 100%; max-width: 520px; display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-radius: 6px; background: rgba(0,0,0,0.03); }
+/* limit input width and center the Save button */
+.field-row { display: flex; justify-content: center; }
+.field-row input[type="text"] { width: 48%; max-width: 360px; padding: 8px; box-sizing: border-box; transition: width 240ms ease, padding 180ms ease; }
+.button-row { text-align: center; }
+.button-row button { padding: 8px 16px; transition: width 240ms ease, transform 120ms ease, background-color 180ms ease; }
+.button-row button:hover { transform: translateY(-2px); }
+
+/* Center the TODO list heading */
+ul > li:first-child { text-align: center; font-weight: 600; font-size: 1.1rem; }
+
+/* Responsive: stack inputs vertically on small screens */
+@media (max-width: 600px) {
+	.field-row { justify-content: center; }
+	.field-row input[type="text"] { width: 100%; max-width: none; }
+	.button-row button { width: 100%; box-sizing: border-box; }
+}
+
+/* Animations: fade + slide up for newly loaded items and saved banner */
+.todo-item.new-item {
+	/* animate only when marked as new */
+	animation: fadeInUp 360ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.saved-row .saved-item.new-item {
+	animation: fadeInScale 360ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* deletion animation: slide out to the right and fade */
+.todo-item.removing {
+	animation: slideOutRight 360ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes slideOutRight {
+	0% { opacity: 1; transform: translateX(0) scale(1); }
+	60% { opacity: 0.8; transform: translateX(8px) scale(.995); }
+	100% { opacity: 0; transform: translateX(120%); }
+}
+
+/* visually-hidden utility for ARIA-only content */
+.sr-only {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0 0 0 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+@keyframes fadeInUp {
+	0% { opacity: 0; transform: translateY(10px); }
+	60% { opacity: 1; transform: translateY(-4px); }
+	100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+	0% { opacity: 0; transform: scale(.98) translateY(6px); }
+	60% { opacity: 1; transform: scale(1.01) translateY(-2px); }
+	100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* optional subtle hover/interaction polish */
+.todo-item:hover { transform: translateY(-2px); transition: transform 160ms ease; }
+
+/* Edit mode styles */
+.todo-view, .todo-edit {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.todo-actions, .edit-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 8px;
+}
+
+.edit-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.edit-input, .edit-select {
+	padding: 6px 8px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-size: 14px;
+}
+
+.edit-input:focus, .edit-select:focus {
+	outline: none;
+	border-color: #007bff;
+	box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.edit-btn, .delete-btn, .save-btn, .cancel-btn {
+	padding: 4px 12px;
+	border: 1px solid;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 12px;
+	transition: all 0.2s ease;
+}
+
+.edit-btn {
+	background-color: #28a745;
+	color: white;
+	border-color: #28a745;
+}
+
+.edit-btn:hover {
+	background-color: #218838;
+	border-color: #1e7e34;
+}
+
+.delete-btn {
+	background-color: #dc3545;
+	color: white;
+	border-color: #dc3545;
+}
+
+.delete-btn:hover {
+	background-color: #c82333;
+	border-color: #bd2130;
+}
+
+.save-btn {
+	background-color: #007bff;
+	color: white;
+	border-color: #007bff;
+}
+
+.save-btn:hover:not(:disabled) {
+	background-color: #0056b3;
+	border-color: #004085;
+}
+
+.save-btn:disabled {
+	background-color: #6c757d;
+	border-color: #6c757d;
+	cursor: not-allowed;
+}
+
+.cancel-btn {
+	background-color: #6c757d;
+	color: white;
+	border-color: #6c757d;
+}
+
+.cancel-btn:hover {
+	background-color: #545b62;
+	border-color: #4e555b;
+}
+
+/* Responsive adjustments for edit mode */
+@media (max-width: 600px) {
+	.todo-actions, .edit-actions {
+		flex-direction: column;
+	}
+	
+	.edit-btn, .delete-btn, .save-btn, .cancel-btn {
+		width: 100%;
+	}
+}
